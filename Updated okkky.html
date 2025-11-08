@@ -1,0 +1,1054 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Mishi! 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html, body {
+            height: 100%;
+            overflow: hidden;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #5a3d5c;
+            touch-action: manipulation;
+            padding: 20px;
+            min-height: -webkit-fill-available;
+        }
+
+        .screen {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.5s ease-out;
+            position: relative;
+            z-index: 10;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        #welcome-screen {
+            display: block;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            color: #e84393;
+            margin-bottom: 20px;
+            font-size: 2.8rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            line-height: 1.2;
+        }
+
+        .bold-heading {
+            font-weight: bold;
+            font-size: 3rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #5a3d5c;
+        }
+
+        .romantic-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #5a3d5c;
+            margin: 15px 0;
+            line-height: 1.5;
+        }
+
+        .with-love {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.2rem;
+            color: #e84393;
+            margin-top: 10px;
+            opacity: 0;
+            animation: fadeInLove 2s forwards 2s;
+        }
+
+        @keyframes fadeInLove {
+            to { opacity: 1; }
+        }
+
+        .countdown-number {
+            font-size: 6rem;
+            font-weight: bold;
+            color: #e84393;
+            margin: 30px 0;
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .cake-container {
+            position: relative;
+            margin: 40px auto;
+            width: 250px;
+            height: 250px;
+        }
+
+        .cake {
+            font-size: 8rem;
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            user-select: none;
+            transition: all 0.5s ease;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(-2deg); }
+            50% { transform: translateY(-15px) rotate(2deg); }
+        }
+
+        .knife {
+            position: absolute;
+            font-size: 4rem;
+            top: 50%;
+            right: -30px;
+            transform: translateY(-50%) rotate(-30deg);
+            z-index: 3;
+            animation: knifeGlow 2s ease-in-out infinite;
+            cursor: pointer;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+            transition: all 0.5s ease;
+        }
+
+        @keyframes knifeGlow {
+            0%, 100% { transform: translateY(-50%) rotate(-30deg); }
+            50% { transform: translateY(-50%) rotate(-25deg) translateX(5px); }
+        }
+
+        .knife-cutting {
+            animation: cuttingAnimation 4s forwards !important;
+        }
+
+        @keyframes cuttingAnimation {
+            0% { 
+                transform: translateY(-50%) rotate(-30deg);
+            }
+            25% {
+                transform: translateY(-50%) rotate(-20deg) translateX(-30px);
+            }
+            50% {
+                transform: translateY(-50%) rotate(-15deg) translateX(-60px);
+            }
+            75% {
+                transform: translateY(-50%) rotate(-10deg) translateX(-80px);
+            }
+            85% {
+                transform: translateY(-50%) rotate(-5deg) translateX(-100px);
+            }
+            100% { 
+                transform: translateY(-50%) rotate(-30deg) translateX(5px); 
+            }
+        }
+
+        .cut-line {
+            position: absolute;
+            width: 0;
+            height: 4px;
+            background: #e84393;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            box-shadow: 0 0 10px #e84393;
+            transition: width 4s ease-in-out;
+            opacity: 0;
+        }
+
+        .cut-line-show {
+            opacity: 1;
+            width: 250px;
+        }
+
+        .cake-cut {
+            animation: cakeCut 4s forwards !important;
+        }
+
+        @keyframes cakeCut {
+            0% { transform: translateY(0) rotate(0); }
+            25% { transform: translateY(5px) rotate(-1deg); }
+            50% { transform: translateY(10px) rotate(-2deg); }
+            75% { transform: translateY(15px) rotate(-3deg); }
+            100% { transform: translateY(20px) rotate(-5deg); }
+        }
+
+        .cake-pieces {
+            position: absolute;
+            font-size: 4rem;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            opacity: 0;
+            transition: all 2s ease;
+        }
+
+        .cake-piece-left {
+            transform: translate(-80px, -50%) rotate(-15deg);
+        }
+
+        .cake-piece-right {
+            transform: translate(30px, -50%) rotate(15deg);
+        }
+
+        .cake-pieces-show {
+            opacity: 1;
+        }
+
+        .instruction {
+            background: rgba(232, 67, 147, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            margin: 20px 0;
+            font-size: 1rem;
+            color: #e84393;
+            border: 1px dashed #e84393;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            cursor: pointer;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s;
+            font-weight: 600;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .gift-box {
+            width: 180px;
+            height: 180px;
+            background: linear-gradient(135deg, #e84393, #fd79a8);
+            border-radius: 15px;
+            margin: 30px auto;
+            position: relative;
+            cursor: pointer;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            transition: all 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            animation: giftAppear 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+            overflow: hidden;
+        }
+
+        .gift-box:hover {
+            transform: scale(1.1);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        @keyframes giftAppear {
+            from { transform: scale(0); }
+            to { transform: scale(1); }
+        }
+
+        .gift-box::before {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 180px;
+            background: linear-gradient(45deg, #ff7675, #ffeaa7);
+            left: 70px;
+            top: 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .gift-box::after {
+            content: '';
+            position: absolute;
+            width: 180px;
+            height: 40px;
+            background: linear-gradient(45deg, #ff7675, #ffeaa7);
+            top: 70px;
+            left: 0;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .ribbon {
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #ff7675, #ffeaa7);
+            border-radius: 50%;
+            top: -25px;
+            left: 65px;
+            z-index: 3;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            animation: ribbonFloat 2s ease-in-out infinite;
+        }
+
+        @keyframes ribbonFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-10px) rotate(10deg); }
+        }
+
+        .message-container {
+            max-height: 400px;
+            overflow-y: auto;
+            margin: 20px 0;
+            padding: 10px;
+        }
+
+        .message {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            padding: 20px;
+            background: rgba(232, 67, 147, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid #e84393;
+            text-align: left;
+        }
+
+        .special-message {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #e84393;
+            margin: 15px 0;
+            text-align: center;
+        }
+
+        .signature {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2rem;
+            color: #e84393;
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .message-line {
+            margin: 15px 0;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .hearts {
+            position: absolute;
+            font-size: 1.5rem;
+            color: #e84393;
+            opacity: 0;
+            animation: heartFloat 5s linear forwards;
+        }
+
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0);
+                opacity: 1;
+            }
+            50% {
+                transform: translateY(-50vh) rotate(180deg) scale(1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-100vh) rotate(360deg) scale(0);
+                opacity: 0;
+            }
+        }
+
+        .flower {
+            position: absolute;
+            font-size: 1.5rem;
+            opacity: 0;
+            animation: flowerFall 8s linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes flowerFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .bouquet-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+            flex-direction: column;
+        }
+
+        .bouquet {
+            font-size: 15rem;
+            animation: bouquetAppear 2s forwards, bouquetFloat 3s infinite 2s;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            transform-origin: center;
+        }
+
+        @keyframes bouquetAppear {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; }
+            70% { transform: scale(1.2) rotate(10deg); opacity: 1; }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; }
+        }
+
+        @keyframes bouquetFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        .bouquet-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: white;
+            margin-top: 30px;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.5);
+            animation: textGlow 2s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #fff, 0 0 15px #e84393, 0 0 20px #e84393; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #ff4da6, 0 0 30px #ff4da6, 0 0 40px #ff4da6; }
+        }
+
+        .kiss-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 100;
+        }
+
+        .big-kiss {
+            font-size: 15rem;
+            animation: kissGrow 5s forwards;
+            filter: drop-shadow(0 0 20px rgba(255, 105, 180, 0.8));
+            transform-origin: center;
+        }
+
+        @keyframes kissGrow {
+            0% { 
+                transform: scale(1); 
+                opacity: 1;
+            }
+            20% {
+                transform: scale(1.5);
+                opacity: 1;
+            }
+            40% {
+                transform: scale(2);
+                opacity: 1;
+            }
+            60% {
+                transform: scale(2.5);
+                opacity: 1;
+            }
+            80% {
+                transform: scale(3);
+                opacity: 1;
+            }
+            100% { 
+                transform: scale(3.5); 
+                opacity: 0;
+            }
+        }
+
+        .music-controls {
+            margin-top: 20px;
+        }
+
+        .cut-particles {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: #ffeaa7;
+            border-radius: 50%;
+            opacity: 0;
+            animation: particleFloat 1s forwards;
+        }
+
+        @keyframes particleFloat {
+            0% { transform: translate(0, 0) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+        }
+
+        .cake-crumbs {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #ffeaa7;
+            border-radius: 50%;
+            opacity: 0;
+            animation: crumbFall 2s forwards;
+        }
+
+        @keyframes crumbFall {
+            0% { transform: translate(0, 0) scale(0); opacity: 1; }
+            100% { transform: translate(var(--tx), var(--ty)) scale(1); opacity: 0; }
+        }
+
+        /* iPhone specific fixes */
+        @media (max-width: 500px) {
+            body {
+                padding: 10px;
+                min-height: -webkit-fill-available;
+            }
+            
+            .screen {
+                padding: 20px;
+                max-height: 85vh;
+            }
+            
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cake-container {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .cake {
+                font-size: 6rem;
+            }
+            
+            .knife {
+                font-size: 3rem;
+                right: -20px;
+            }
+            
+            .countdown-number {
+                font-size: 4rem;
+            }
+            
+            .big-kiss, .bouquet {
+                font-size: 10rem;
+            }
+            
+            .special-message {
+                font-size: 1.5rem;
+            }
+            
+            .message {
+                font-size: 1rem;
+                padding: 15px;
+            }
+            
+            .message-container {
+                max-height: 300px;
+            }
+            
+            .romantic-text {
+                font-size: 1.5rem;
+            }
+            
+            .bouquet-text {
+                font-size: 2rem;
+            }
+            
+            .gift-box {
+                width: 150px;
+                height: 150px;
+            }
+            
+            .gift-box::before {
+                width: 30px;
+                left: 60px;
+            }
+            
+            .gift-box::after {
+                height: 30px;
+                top: 60px;
+            }
+            
+            .ribbon {
+                left: 50px;
+            }
+            
+            .btn {
+                padding: 15px 25px;
+                font-size: 1rem;
+            }
+        }
+
+        /* Prevent text selection */
+        .no-select {
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+        }
+    </style>
+</head>
+<body class="no-select">
+    <!-- Welcome Screen -->
+    <div class="screen" id="welcome-screen">
+        <h1>Happy Birthday Mishi! 👑💖</h1>
+        
+        <div class="romantic-text">
+            FINALLY MY BABY's BIRTHDAY 🤭💕🫂💋
+        </div>
+        
+        <div class="romantic-text">
+            Happy birthday Muhnji Suhri
+        </div>
+        
+        <div class="instruction">
+            Tap anywhere to begin the celebration! 🎉
+        </div>
+    </div>
+
+    <!-- Countdown Screen -->
+    <div class="screen" id="countdown-screen">
+        <h1>Get Ready Mishi! 💖</h1>
+        <p>Your birthday surprise is starting in...</p>
+        <div class="countdown-number" id="countdown">3</div>
+    </div>
+
+    <!-- Cake Screen -->
+    <div class="screen" id="cake-screen">
+        <h1 class="bold-heading">Happy Birthday Mine Cutie! 🎂</h1>
+        <p>Cut the cake to celebrate your special day!</p>
+        
+        <div class="instruction">
+            Click on the knife to cut the cake 🎂
+        </div>
+        
+        <div class="cake-container">
+            <div class="cake" id="cake">🎂</div>
+            <div class="knife" id="knife">🔪</div>
+            <div class="cut-line" id="cut-line"></div>
+            <div class="cake-pieces" id="cake-piece-left">🎂</div>
+            <div class="cake-pieces" id="cake-piece-right">🎂</div>
+        </div>
+    </div>
+
+    <!-- Gift Screen -->
+    <div class="screen" id="gift-screen">
+        <h1>A Special Gift For You! 🎁</h1>
+        <p>Your birthday surprise is waiting inside...</p>
+        
+        <div class="gift-box" id="gift-box">
+            <div class="ribbon"></div>
+        </div>
+    </div>
+
+    <!-- Final Message Screen -->
+    <div class="screen" id="message-screen">
+        <h1 class="bold-heading">Happy Birthday Mine Cutie! 💝</h1>
+        
+        <div class="message-container">
+            <div class="message">
+                <p class="special-message">Happy Birthday Muhnji Suhri 🥺🫂💕</p>
+                
+                <div class="message-line">Today is the bestest day — my baby was born, my sweetheart 🎂💖</div>
+                <div class="message-line">You don't know how much I love you from my inner soul 💞</div>
+                <div class="message-line">You are my everything 💋💋💋</div>
+                <div class="message-line">May Allah protect you from evil eyes and bless your life with endless happiness ✨🤲</div>
+                <div class="message-line">I always pray that soon, so soon, I'll get you forever 🕊️💖</div>
+                <div class="message-line">You are my world — my sweetheart, my love, my honey 🍯</div>
+                <div class="message-line">My sugar, my rasgulla, my jalebi, my rasmalai 🍰</div>
+                <div class="message-line">My strawberry 🍓, my chocolate 🍫, my everything 💋💋💋</div>
+                <div class="message-line">I love you endlessly, my Suhri Princess 💖💋</div>
+                <div class="message-line">You are My Strength Love you Endlessly My Honey Mine Litlle babyy</div>
+                
+                <p class="signature">Forever Yours 💋</p>
+                <p class="with-love">With Love 💕</p>
+            </div>
+        </div>
+        
+        <div class="music-controls">
+            <button class="btn" id="music-btn">🔇 Pause Music</button>
+        </div>
+    </div>
+
+    <!-- Bouquet Animation -->
+    <div class="bouquet-container" id="bouquet-container">
+        <div class="bouquet">💐</div>
+        <div class="bouquet-text">I love Muhnji suhri</div>
+    </div>
+
+    <!-- Kiss Animation -->
+    <div class="kiss-container" id="kiss-container">
+        <div class="big-kiss">💋</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Screen elements
+            const welcomeScreen = document.getElementById('welcome-screen');
+            const countdownScreen = document.getElementById('countdown-screen');
+            const cakeScreen = document.getElementById('cake-screen');
+            const giftScreen = document.getElementById('gift-screen');
+            const messageScreen = document.getElementById('message-screen');
+            const kissContainer = document.getElementById('kiss-container');
+            const bouquetContainer = document.getElementById('bouquet-container');
+            
+            // Interactive elements
+            const countdownEl = document.getElementById('countdown');
+            const knife = document.getElementById('knife');
+            const cake = document.getElementById('cake');
+            const cutLine = document.getElementById('cut-line');
+            const cakePieceLeft = document.getElementById('cake-piece-left');
+            const cakePieceRight = document.getElementById('cake-piece-right');
+            const giftBox = document.getElementById('gift-box');
+            const musicBtn = document.getElementById('music-btn');
+            
+            // Audio elements - Using reliable audio sources
+            const birthdayMusic = new Audio();
+            birthdayMusic.src = 'https://assets.mixkit.co/music/preview/mixkit-happy-birthday-to-you-443.mp3';
+            birthdayMusic.loop = true;
+            
+            const cutSound = new Audio();
+            cutSound.src = 'https://assets.mixkit.co/sfx/preview/mixkit-scissors-cutting-1994.mp3';
+            
+            const kissSound = new Audio();
+            kissSound.src = 'https://assets.mixkit.co/sfx/preview/mixkit-kiss-sound-1505.mp3';
+            
+            let musicPlaying = false;
+            let cakeCut = false;
+            let countdownValue = 3;
+            let audioEnabled = false;
+            
+            // Enable audio on first user interaction
+            function enableAudio() {
+                if (!audioEnabled) {
+                    audioEnabled = true;
+                    console.log("Audio enabled!");
+                    
+                    // Try to play a silent sound to unlock audio
+                    const silentAudio = new Audio();
+                    silentAudio.src = "data:audio/wav;base64,UklGRnoAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoAAAC";
+                    silentAudio.volume = 0.01;
+                    silentAudio.play().then(() => {
+                        silentAudio.pause();
+                        silentAudio.remove();
+                    }).catch(e => console.log("Silent audio play failed:", e));
+                }
+            }
+            
+            // Function to play sounds with error handling
+            function playSound(sound) {
+                if (!audioEnabled) return;
+                
+                sound.currentTime = 0;
+                sound.play().catch(e => {
+                    console.log("Sound play failed:", e);
+                    // Try again with user gesture
+                    document.addEventListener('click', function tryPlay() {
+                        sound.play().catch(e => console.log("Retry failed:", e));
+                        document.removeEventListener('click', tryPlay);
+                    });
+                });
+            }
+            
+            // Start the experience when user taps the welcome screen
+            welcomeScreen.addEventListener('click', function() {
+                enableAudio();
+                welcomeScreen.style.display = 'none';
+                countdownScreen.style.display = 'block';
+                startCountdown();
+                
+                // Start flower rain
+                startFlowerRain();
+                
+                // Start playing birthday music automatically
+                if (!musicPlaying) {
+                    playSound(birthdayMusic);
+                    musicPlaying = true;
+                    musicBtn.textContent = '🔇 Pause Music';
+                }
+            });
+            
+            // Countdown function
+            function startCountdown() {
+                const countdownInterval = setInterval(() => {
+                    countdownEl.textContent = countdownValue;
+                    
+                    if (countdownValue === 0) {
+                        clearInterval(countdownInterval);
+                        setTimeout(() => {
+                            countdownScreen.style.display = 'none';
+                            cakeScreen.style.display = 'block';
+                        }, 1000);
+                    }
+                    
+                    countdownValue--;
+                }, 1000);
+            }
+            
+            // Cake cutting functionality - Now 8 seconds total
+            knife.addEventListener('click', function() {
+                if (cakeCut) return;
+                
+                cakeCut = true;
+                enableAudio();
+                
+                // Add cutting animation to knife - 4 seconds
+                knife.classList.add('knife-cutting');
+                
+                // Play cutting sound
+                setTimeout(function() {
+                    playSound(cutSound);
+                }, 1000);
+                
+                // Show cut line with delay to match knife animation
+                setTimeout(function() {
+                    cutLine.classList.add('cut-line-show');
+                    
+                    // Create cutting particles
+                    createCutParticles();
+                    
+                    // Create cake crumbs
+                    createCakeCrumbs();
+                }, 500);
+                
+                // Make cake fall after cut animation - 4 seconds
+                setTimeout(function() {
+                    cake.classList.add('cake-cut');
+                    
+                    // Show cake pieces
+                    cakePieceLeft.classList.add('cake-pieces-show', 'cake-piece-left');
+                    cakePieceRight.classList.add('cake-pieces-show', 'cake-piece-right');
+                }, 2000);
+                
+                // Move to gift screen after delay - Total 8 seconds
+                setTimeout(function() {
+                    cakeScreen.style.display = 'none';
+                    giftScreen.style.display = 'block';
+                }, 8000);
+            });
+            
+            // Also allow clicking the cake directly to cut it
+            cake.addEventListener('click', function() {
+                if (!cakeCut) {
+                    knife.click();
+                }
+            });
+            
+            // Create cutting particles effect
+            function createCutParticles() {
+                for (let i = 0; i < 15; i++) {
+                    setTimeout(function() {
+                        const particle = document.createElement('div');
+                        particle.className = 'cut-particles';
+                        
+                        // Random position around the cut line
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = 30 + Math.random() * 50;
+                        const tx = Math.cos(angle) * distance;
+                        const ty = Math.sin(angle) * distance;
+                        
+                        particle.style.setProperty('--tx', tx + 'px');
+                        particle.style.setProperty('--ty', ty + 'px');
+                        particle.style.left = '50%';
+                        particle.style.top = '50%';
+                        
+                        cakeContainer.appendChild(particle);
+                        
+                        // Remove particle after animation
+                        setTimeout(function() {
+                            if (particle.parentNode) {
+                                particle.remove();
+                            }
+                        }, 1000);
+                    }, i * 200);
+                }
+            }
+            
+            // Create cake crumbs effect
+            function createCakeCrumbs() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(function() {
+                        const crumb = document.createElement('div');
+                        crumb.className = 'cake-crumbs';
+                        
+                        // Random position around the cake
+                        const angle = Math.random() * Math.PI * 2;
+                        const distance = 20 + Math.random() * 40;
+                        const tx = Math.cos(angle) * distance;
+                        const ty = Math.sin(angle) * distance + 50;
+                        
+                        crumb.style.setProperty('--tx', tx + 'px');
+                        crumb.style.setProperty('--ty', ty + 'px');
+                        crumb.style.left = '50%';
+                        crumb.style.top = '50%';
+                        
+                        cakeContainer.appendChild(crumb);
+                        
+                        // Remove crumb after animation
+                        setTimeout(function() {
+                            if (crumb.parentNode) {
+                                crumb.remove();
+                            }
+                        }, 2000);
+                    }, i * 300);
+                }
+            }
+            
+            // Gift box click - Updated flow
+            giftBox.addEventListener('click', function() {
+                giftScreen.style.display = 'none';
+                
+                // Show bouquet container with text
+                bouquetContainer.style.display = 'flex';
+                
+                // Create hearts
+                createHearts();
+                
+                // After 4 seconds, hide bouquet and show kiss
+                setTimeout(function() {
+                    bouquetContainer.style.display = 'none';
+                    
+                    // Show kiss animation
+                    kissContainer.style.display = 'flex';
+                    
+                    // Play kiss sound
+                    playSound(kissSound);
+                    
+                    // After 5 seconds, hide kiss and show final message
+                    setTimeout(function() {
+                        kissContainer.style.display = 'none';
+                        messageScreen.style.display = 'block';
+                    }, 5000);
+                }, 4000);
+            });
+            
+            // Music controls
+            musicBtn.addEventListener('click', function() {
+                enableAudio();
+                
+                if (musicPlaying) {
+                    birthdayMusic.pause();
+                    musicBtn.textContent = '🎵 Play Birthday Music';
+                    musicPlaying = false;
+                } else {
+                    playSound(birthdayMusic);
+                    musicBtn.textContent = '🔇 Pause Music';
+                    musicPlaying = true;
+                }
+            });
+            
+            // Create floating hearts
+            function createHearts() {
+                for (let i = 0; i < 20; i++) {
+                    setTimeout(function() {
+                        const heart = document.createElement('div');
+                        heart.className = 'hearts';
+                        heart.innerHTML = '💖';
+                        heart.style.left = Math.random() * 100 + 'vw';
+                        heart.style.fontSize = (Math.random() * 20 + 20) + 'px';
+                        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                        document.body.appendChild(heart);
+                        
+                        // Remove heart after animation
+                        setTimeout(function() {
+                            if (heart.parentNode) {
+                                heart.remove();
+                            }
+                        }, 6000);
+                    }, i * 200);
+                }
+            }
+            
+            // Create flower rain
+            function startFlowerRain() {
+                const flowers = ['🌸', '🌺', '🌷', '💐', '🌼', '🌹', '🥀', '🪷'];
+                
+                function createFlower() {
+                    const flower = document.createElement('div');
+                    flower.className = 'flower';
+                    flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                    flower.style.left = Math.random() * 100 + 'vw';
+                    flower.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                    flower.style.animationDuration = (Math.random() * 5 + 5) + 's';
+                    flower.style.animationDelay = Math.random() * 2 + 's';
+                    document.body.appendChild(flower);
+                    
+                    // Remove flower after animation
+                    setTimeout(function() {
+                        if (flower.parentNode) {
+                            flower.remove();
+                        }
+                    }, 10000);
+                }
+                
+                // Create flowers continuously
+                setInterval(createFlower, 300);
+            }
+            
+            // Get cake container for particles
+            const cakeContainer = document.querySelector('.cake-container');
+            
+            // Enable audio on any user interaction
+            document.addEventListener('click', enableAudio);
+            document.addEventListener('touchstart', enableAudio);
+            
+            // Prevent zoom on double-tap for iOS
+            document.addEventListener('touchstart', function(e) {
+                if (e.touches.length > 1) {
+                    e.preventDefault();
+                }
+            });
+            
+            let lastTouchEnd = 0;
+            document.addEventListener('touchend', function(e) {
+                const now = (new Date()).getTime();
+                if (now - lastTouchEnd <= 300) {
+                    e.preventDefault();
+                }
+                lastTouchEnd = now;
+            }, false);
+        });
+    </script>
+</body>
+</html>
